@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;font-family:Impact,sans-serif;touch-action:none}
+body{overflow:hidden;background:#000;color:#fff}
+canvas{position:fixed;inset:0}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:radial-gradient(#3a0505,#080000);z-index:10}
+.screen.on{display:flex}
+h1{font-size:17vh;color:#d00;text-shadow:0 .8vh 0 #400,0 0 4vh #f00;letter-spacing:1vw}
+h2{font-size:8vh}
+button{background:#222c;color:#fff;border:.4vh solid #a00;border-radius:1.5vh;font-size:5vh;padding:1.5vh 3vw}
+button:active{background:#a00}
+#maps{display:grid;grid-template-columns:repeat(5,18vw);gap:2vh}
+#maps button{font-size:4.5vh;height:19vh;padding:0}
+#pause{background:#000c}
+#hud{display:none;position:fixed;inset:0;z-index:2}
+#hud button{position:absolute;font-size:4.5vh}
+#look{position:absolute;inset:0}
+#pbtn{left:2vw;top:3vh}
+#wbtn{left:50%;top:3vh;transform:translateX(-50%);z-index:6}
+#info{position:absolute;top:15vh;width:100%;text-align:center;font-size:6vh;text-shadow:0 0 1vh #000;pointer-events:none}
+#hpbox{position:absolute;right:2vw;top:4vh;width:25vw;height:5vh;border:.4vh solid #fff;background:#300}
+#hp{height:100%;background:#e11}
+#stick{position:absolute;left:5vw;bottom:8vh;width:34vh;height:34vh;border-radius:50%;background:#fff2;border:.4vh solid #fff5}
+#knob{position:absolute;left:11vh;top:11vh;width:12vh;height:12vh;border-radius:50%;background:#fff8}
+#fire{right:6vw;bottom:14vh;width:24vh;height:24vh;border-radius:50%!important}
+#jump{right:22vw;bottom:5vh}
+#reload{right:3vw;bottom:45vh}
+#spawn{left:2vw;top:18vh}
+#spawn5{left:2vw;top:31vh}
+#cross{position:absolute;left:50%;top:50%;width:1.6vh;height:1.6vh;margin:-.8vh;border:.3vh solid #fff;border-radius:50%;pointer-events:none}
+#ammo{position:absolute;right:3vw;bottom:61vh;font-size:5vh;pointer-events:none}
+#hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 30vh 8vh #c00;opacity:0}
+#wmenu{display:none;position:absolute;inset:0;background:#000e;z-index:5;align-items:center;gap:2vw;overflow-x:auto;padding:0 3vw;touch-action:pan-x}
+#wmenu div{flex:0 0 22vw;height:55vh;border:.5vh solid #a00;border-radius:2vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:5.5vh;touch-action:pan-x}
+#wmenu div b{font-size:16vh;font-weight:normal;touch-action:pan-x}
+</style></head><body>
+<div id="main" class="screen on"><h1>TIME TO KILL</h1><button onclick="show('modes')">PLAY</button></div>
+<div id="modes" class="screen"><h2>CHOOSE MODE</h2>
+ <button onclick="pickMode('mass')">MASSKILL</button>
+ <button onclick="pickMode('sand')">SANDBOX</button>
+ <button onclick="pickMode('wave')">WAVE</button>
+ <button onclick="show('main')">BACK</button></div>
+<div id="mapsel" class="screen"><h2>CHOOSE MAP</h2><div id="maps"></div><button onclick="show('modes')">BACK</button></div>
+<div id="hud">
+ <div id="look"></div><div id="hurt"></div><div id="cross"></div><div id="info"></div>
+ <div id="hpbox"><div id="hp"></div></div><div id="ammo"></div>
+ <div id="stick"><div id="knob"></div></div>
+ <button id="fire">FIRE</button><button id="jump">JUMP</button><button id="reload">RELOAD</button>
+ <button id="spawn">+ NPC</button><button id="spawn5">+ 5 NPC</button>
+ <div id="wmenu"></div>
+ <button id="pbtn">II</button><button id="wbtn">WEAPONS</button>
+</div>
+<div id="pause" class="screen"><h2>PAUSED</h2>
+ <button id="resume">RESUME</button><button id="god"></button><button id="ai"></button>
+ <button id="clean">CLEAN UP</button><button id="restart">RESTART</button><button id="quit">MAIN MENU</button></div>
+<div id="over" class="screen"><h1>YOU DIED</h1><h2 id="score"></h2>
+ <button id="again">TRY AGAIN</button><button id="quit2">MAIN MENU</button></div>
+<script src="three.min.js"></script><script src="game.js"></script>
+</body></html>
